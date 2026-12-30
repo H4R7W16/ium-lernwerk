@@ -77,10 +77,27 @@ test('Jahresmaterialien und vier unveränderte Diagnosedateien sind erreichbar',
  assert.equal((final.get('klasse7/lernziele.html').match(/<td>3\.2\./g)||[]).length,29);
  assert.equal(270+270+405+270+90+90+135+45+45,36*45);
 });
+// In eingebetteten Skripten entstehen manche Adressen erst beim Rendern.
+// Feste Pfade in Vorlagen und die src-Attribute der Skripte bleiben prüfbar.
+function* staticReferences(html){
+ for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+  const ref=match[1];
+  if(ref.includes('${')){
+   const start=html.lastIndexOf('<script',match.index);
+   if(start>html.lastIndexOf('</script',match.index)&&html.indexOf('>',start)<match.index)continue;
+  }
+  yield ref;
+ }
+}
+test('Statische Links und Skriptdateien bleiben bei dynamischen Vorlagen prüfbar',()=>{
+ const html='<script src="app.js"></script><script>const item=`<a href="${url}"><img src="mond.jpg"></a>`</script><a href="weg.html">Weiter</a>';
+ assert.deepEqual([...staticReferences(html)],['app.js','mond.jpg','weg.html']);
+ assert.deepEqual([...staticReferences('<img src="${unaufgeloest}">')],['${unaufgeloest}']);
+});
 test('Snap-Laufzeit bleibt vom Jahresmantel unberührt und Verweise sind unterpfadfähig',()=>{
  const before=prepareNavigablePages();
  for(const [name,value]of original)if(name.startsWith('klasse7/programmieren/snap/'))assert.deepEqual(before.get(name),value,name);
- for(const [name,html]of final){if(!name.endsWith('.html'))continue;for(const [,ref]of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+ for(const [name,html]of final){if(!name.endsWith('.html'))continue;for(const ref of staticReferences(html)){
   if(/^(https?:|mailto:|tel:|data:|#)/.test(ref))continue;
   const url=new URL(ref,'https://example.test/ium-lernwerk/'+name);assert.ok(url.pathname.startsWith('/ium-lernwerk/'),name);
   const target=decodeURIComponent(url.pathname.slice(14));assert.ok(final.has(target.endsWith('/')?target+'index.html':target),name+' -> '+ref);
