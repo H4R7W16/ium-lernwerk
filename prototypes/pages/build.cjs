@@ -36,7 +36,14 @@ function preparePublishedPages(){
  const navigation=require('../shared/grade-navigation.cjs').addGradeNavigation(prepareNavigablePages());
  const content=require('../shared/gesamtkonzept.cjs').addConcept(navigation);
  const topics=require('../shared/themen-navigation.cjs').addTopicNavigation(content);
- return require('../shared/arbeitsstellen.cjs').addArbeitsstellen(topics);
+ const pages=require('../shared/arbeitsstellen.cjs').addArbeitsstellen(topics);
+ // Eigenständige Sichtungsfassung erst nach Navigation und Offlinepaketen hinzufügen.
+ const target='beispiele/mondfrage/index.html';
+ if(pages.has(target))throw Error('Bestehender Pages-Pfad: '+target);
+ const html=fs.readFileSync(path.join(__dirname,'../mondfrage-3/Die-Mondfrage-3.html'),'utf8');
+ if(digest(html)!=='203d8696e313d6c735039fa61629c9c95fae8942ff88805a0680e6807b4b7de7')throw Error('Sichtungsfassung der Mondfrage 3 verändert');
+ pages.set(target,html);
+ return pages;
 }
 function build(output=path.resolve(__dirname,'../../dist/klasse5-pages')){
  if(fs.existsSync(output))throw Error('Buildausgabe existiert bereits; frisches Ziel wählen.');
