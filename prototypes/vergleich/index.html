@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f8f6ee">
-  <meta name="description" content="Drei Unterrichtseinheiten aus dem IuM-Lernwerk für Klasse 5 und 6. Neue Fassungen und die Originale zu Dateien, Recherche und Werbung direkt vergleichen.">
+  <meta name="description" content="Vergleichen Sie drei Lernwege aus Klasse 5 und 6. Mit Fragen für Lehrpersonen und direkten Links zu den Aufgaben in beiden Fassungen.">
   <meta property="og:title" content="Drei Lernwege im Vergleich · IuM-Lernwerk">
-  <meta property="og:description" content="Wo ist meine Datei? · Die Mondfrage · Woher wissen die das? Jeweils mit einem direkten Link zum Original.">
+  <meta property="og:description" content="Wo ist meine Datei? · Die Mondfrage · Woher wissen die das? Mit den Originalen und vier Fragen für Lehrpersonen.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://h4r7w16.github.io/ium-lernwerk/vergleich/medien/mia.jpg">
   <meta property="og:image:alt" content="Mia sucht ihre Datei am Schulcomputer.">
@@ -33,12 +33,19 @@
     </div>
   </header>
   <main class="rahmen">
-    <div class="einstieg">
-      <p class="rubrik">Informatik und Medienbildung</p>
-      <h1>Drei Lernwege im <span>Vergleich</span></h1>
-      <p>Die neue Fassung und das Original öffnen sich jeweils in einem eigenen Tab.</p>
+    <div class="aufmacher">
+      <div class="einstieg">
+        <p class="rubrik">Informatik und Medienbildung</p>
+        <h1>Drei Lernwege im <span>Vergleich</span></h1>
+        <p>Die neue Fassung und das Original öffnen sich jeweils in einem eigenen Tab.</p>
+      </div>
+      <a class="fragenlink" href="#fragen">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-6 4zM7 8h10M7 12h6"/></svg>
+        Fragen für Lehrpersonen
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </a>
     </div>
-    <div class="auswahl">
+    <div class="auswahl" id="lernwege" tabindex="-1">
       <article id="datei" aria-labelledby="titel-datei">
         <div class="szene">
           <img src="medien/mia.jpg" alt="" width="1672" height="941">
@@ -87,6 +94,89 @@
         </div>
       </article>
     </div>
+    <section class="fragen" id="fragen" aria-labelledby="fragentitel" tabindex="-1">
+      <div class="fragenkopf">
+        <div>
+          <p class="rubrik">Für Lehrpersonen</p>
+          <h2 id="fragentitel">Fragen zum Vergleich</h2>
+        </div>
+        <button id="drucken" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+          Fragen drucken
+        </button>
+      </div>
+      <p class="einladung">Vergleichen Sie <a href="#aufgaben">eine Aufgabe</a> in beiden Fassungen. Ein konkretes Beispiel zu einer Frage genügt.</p>
+      <div class="vergleich">
+        <ol class="impulse" role="list" aria-label="Vier Fragen zur Auswahl">
+          <li>
+            <h3>Wie unterscheiden Sie Verstehen von Raten?</h3>
+            <p>Zwei Kinder geben dieselbe richtige Antwort. Was muss jedes Kind in den beiden Fassungen selbst zeigen oder erklären?</p>
+          </li>
+          <li>
+            <h3>An welcher Stelle würden Sie eingreifen?</h3>
+            <p>Denken Sie an ein Kind, das langsam liest. Wo hilft ein Hinweis weiter? Wo fehlt er oder verrät schon die Lösung?</p>
+          </li>
+          <li>
+            <h3>Was hilft beim Lernen, was kostet nur Zeit?</h3>
+            <p>Wählen Sie einen Film, einen Text, ein Modell oder einen Bedienschritt. Was würde fehlen, wenn Sie darauf verzichten?</p>
+          </li>
+          <li>
+            <h3>Was würden Sie morgen einsetzen und warum?</h3>
+            <p>Berücksichtigen Sie Vorbereitung, Unterrichtszeit und Geräte. Auch eine Kombination oder keine der beiden Fassungen kommt infrage.</p>
+          </li>
+        </ol>
+        <div class="proben" id="aufgaben" tabindex="-1">
+          <h3>Direkt zur Aufgabe</h3>
+          <div class="probe">
+            <h4>Datei <span>·</span> Mias Speicherort</h4>
+            <p>Ein Kind wählt B, weil der Ordner in der Cloud liegt. Auch C liegt dort. Wie soll das Kind begründen, warum C ausscheidet?</p>
+            <div class="stellen">
+              <a href="../beispiele/datei/#schluss" target="_blank" rel="noopener" aria-label="Neue Fassung · Mias Speicherort (neuer Tab)">Neue Fassung <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+              <a href="../klasse5/speicher-zugang/schritt-vergleichen.html#arbeitsstelle-die-drei-wege-auf-einen-blick" target="_blank" rel="noopener" aria-label="Original · Mias Speicherort (neuer Tab)">Original <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+            </div>
+          </div>
+          <div class="probe">
+            <h4>Mondfrage <span>·</span> Leas Belege</h4>
+            <p>Ein Kind findet zweimal „Sonne“. Achten Sie darauf, wie es die beiden Textstellen mit Leas Aussage verbindet.</p>
+            <div class="stellen">
+              <a href="../beispiele/mondfrage/#licht" target="_blank" rel="noopener" aria-label="Neue Fassung · Leas Belege (neuer Tab)">Neue Fassung <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+              <a href="../klasse5/recherche/schritt-pruefen.html#lea-prueft" target="_blank" rel="noopener" aria-label="Original · Leas Belege (neuer Tab)">Original <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+            </div>
+          </div>
+          <div class="probe">
+            <h4>Werbung <span>·</span> Ein anderer Besuch</h4>
+            <p>Ändern Sie den mittleren Besuch von „Zeichnen“ zu „Lesen“. Vergleichen Sie „Verlauf“ (Regel V im Original, Regel 2 in der neuen Fassung).</p>
+            <div class="stellen">
+              <a href="../beispiele/werbung/#modell" target="_blank" rel="noopener" aria-label="Neue Fassung · Ein anderer Besuch (neuer Tab)">Neue Fassung <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+              <a href="../klasse6/werbung/schritt-modell.html#arbeitsstelle-dein-eingriff" target="_blank" rel="noopener" aria-label="Original · Ein anderer Besuch (neuer Tab)">Original <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="antwort">
+        <div class="antwortinfo">
+          <h3>Ihre Rückmeldung</h3>
+          <p>Antworten Sie auf die Nachricht, mit der Sie den Link erhalten haben. Stichworte ohne Namen von Kindern genügen. Die Seite selbst versendet keine Antworten.</p>
+        </div>
+        <div class="vorlage">
+          <p id="antworttext">Lernweg und Stelle … · angesehen / im Unterricht erprobt<br>Im Original …, in der neuen Fassung …<br>Behalten würde ich …, weil …<br>Als Erstes würde ich … ändern, damit …</p>
+          <div class="notizen">
+            <p>Lernweg und Stelle <span></span> ☐ Angesehen &nbsp; ☐ Erprobt</p>
+            <p>Unterschied und Wirkung <span></span></p>
+            <p>Behalten würde ich <span></span></p>
+            <p>Als Erstes ändern würde ich <span></span></p>
+          </div>
+          <div class="kopierhilfe">
+            <button type="button" id="kopieren" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
+              Vorlage kopieren
+            </button>
+            <span id="meldung" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <a class="zurueck" href="#lernwege">↑ Zu den drei Lernwegen</a>
+    </section>
   </main>
 
   <footer class="rahmen">
@@ -101,5 +191,28 @@
       </details>
     </div>
   </footer>
+  <script>
+    // Alle Fragen, Links und die Vorlage sind auch ohne JavaScript zugänglich.
+    const printButton = document.getElementById('drucken')
+    if (typeof window.print === 'function') {
+      printButton.hidden = false
+      printButton.addEventListener('click', () => window.print())
+    }
+    const copyButton = document.getElementById('kopieren')
+    const message = document.getElementById('meldung')
+    const template = document.getElementById('antworttext')
+    if (navigator.clipboard?.writeText) {
+      copyButton.hidden = false
+      copyButton.addEventListener('click', async () => {
+        message.textContent = ''
+        try {
+          await navigator.clipboard.writeText(template.innerText)
+          message.textContent = 'Kopiert. Jetzt in Ihre Antwort einfügen.'
+        } catch {
+          message.textContent = 'Bitte markieren und kopieren Sie den Text oben.'
+        }
+      })
+    }
+  </script>
 </body>
 </html>

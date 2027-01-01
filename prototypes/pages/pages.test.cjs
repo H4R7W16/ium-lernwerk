@@ -56,3 +56,24 @@ test('Vergleich überschreibt keine vorhandene Adresse und benötigt alle Vergle
   missing.delete('klasse5/recherche/index.html');
   assert.throws(() => addComparison(missing), /Fehlendes Ziel.*klasse5\/recherche/);
 });
+
+test('Rückmeldung verknüpft drei konkrete Aufgabenpaare und bleibt ohne Eingabe zugänglich', () => {
+  const before = new Map(all);
+  before.set('klasse7/index.html', 'Jahrgang 7');
+  before.set('beispiele/mondfrage/index.html', 'Vorhandene Mondfrage 3');
+  const html = addComparison(before).get('vergleich/index.html');
+  assert.match(html, /href="#fragen"/);
+  const guide = html.match(/<section\b[^>]*id="fragen"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(guide);
+  assert.equal(guide.match(/<li>/g)?.length, 4);
+  assert.match(guide, /id="antworttext"/);
+  assert.doesNotMatch(guide, /<(?:form|input|textarea)\b/);
+  const destinations = [...guide.matchAll(/<div class="stellen">([\s\S]*?)<\/div>/g)].map(([, group]) =>
+    [...group.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener"/g)].map(([, href]) => href));
+  assert.deepEqual(destinations, [
+    ['../beispiele/datei/#schluss', '../klasse5/speicher-zugang/schritt-vergleichen.html#arbeitsstelle-die-drei-wege-auf-einen-blick'],
+    ['../beispiele/mondfrage/#licht', '../klasse5/recherche/schritt-pruefen.html#lea-prueft'],
+    ['../beispiele/werbung/#modell', '../klasse6/werbung/schritt-modell.html#arbeitsstelle-dein-eingriff'],
+  ]);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes('id="' + id + '"'), id);
+});
