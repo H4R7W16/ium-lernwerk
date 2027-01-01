@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("medien/dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("medien/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --papier: #f8f6ee;
+  --tinte: #142f31;
+  --gruen: #08685f;
+  --linie: #d7dad0;
+  --sekundaer: #48605e;
+  --titel: Fraunces, Georgia, serif;
+  font: 100%/1.5 "DM Sans", system-ui, sans-serif;
+  color: var(--tinte);
+  background: var(--papier);
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+:is(a, summary):focus-visible {
+  outline: 3px solid #185dbc;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.rahmen { width: min(91%, 74rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--linie); }
+.kopf, .marke, nav, nav a, .fach, .links, .links a, .fuss {
+  display: flex;
+  align-items: center;
+}
+.kopf { min-height: 4.3rem; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.marke { gap: .65rem; font: 650 1.33rem/1 var(--titel); letter-spacing: -.035em; }
+.marke svg { width: 2.45rem; }
+nav { gap: clamp(.85rem, 2.5vw, 2rem); }
+nav a {
+  text-decoration: none;
+  min-height: 2.75rem;
+  font-weight: 650;
+  font-size: .94rem;
+  color: #295050;
+}
+nav a:hover { color: var(--gruen); text-decoration: underline; }
+.einstieg { padding: clamp(2.2rem, 5vh, 3.8rem) 0 clamp(1.7rem, 4vh, 2.65rem); }
+.rubrik {
+  color: var(--gruen);
+  font-weight: 750;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+h1 {
+  font: 570 clamp(2.35rem, 4.6vw, 3.85rem)/1.1 var(--titel);
+  letter-spacing: -.045em;
+  margin: .55rem 0 1.1rem;
+  text-wrap: balance;
+}
+h1 span { color: var(--gruen); position: relative; display: inline-block; }
+h1 span::after {
+  content: "";
+  position: absolute;
+  bottom: -.17em;
+  left: -.02em;
+  width: 101%;
+  height: .14em;
+  border-top: .076em solid #e8a43c;
+  border-radius: 50%;
+  transform: rotate(-1.5deg);
+}
+.einstieg p:last-child { color: var(--sekundaer); font-size: 1.085rem; text-wrap: pretty; }
+.auswahl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.625rem);
+}
+article {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.18rem;
+  background: #fffefa;
+  box-shadow: 0 0 0 1px #18393312, 0 3px 4px #18393304, 0 10px 24px #1839330b;
+  overflow: hidden;
+}
+.szene { position: relative; aspect-ratio: 1672 / 941; background: #1d383d; }
+.szene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 79% center;
+}
+.szene span {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: .3rem .78rem;
+  background: var(--papier);
+  font-size: .81rem;
+  font-weight: 750;
+  border-radius: 2rem;
+}
+.inhalt { padding: clamp(1rem, 1.7vw, 1.5rem); display: flex; flex: 1; flex-direction: column; }
+.fach {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .15rem .5rem;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: var(--gruen);
+  font-weight: 750;
+}
+.zeit { color: var(--sekundaer); font-weight: 550; white-space: nowrap; }
+h2 {
+  font: 590 clamp(1.48rem, 2.11vw, 1.86rem)/1.18 var(--titel);
+  letter-spacing: -.035em;
+  margin: .68rem 0 .58rem;
+  text-wrap: balance;
+}
+.fall { color: #39514f; text-wrap: pretty; }
+.links {
+  gap: .675rem;
+  margin-top: auto;
+  padding-top: 1.55rem;
+  flex-wrap: wrap;
+}
+.links a {
+  justify-content: center;
+  gap: .48rem;
+  padding: .68rem .4rem;
+  min-height: 2.94rem;
+  text-decoration: none;
+  font-size: .956rem;
+  font-weight: 700;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  border-radius: .68rem;
+}
+.links svg { width: 1.06rem; height: 1.06rem; flex: none; }
+.links .neu { flex: 1.4 1 9rem; color: white; background: var(--gruen); }
+.links .original { flex: 1 1 6.25rem; color: #174e4b; border-color: #789a96; }
+.links .neu:hover { background: #074c45; }
+.links .original:hover { border-color: #275b54; background: #eef5f1; }
+.fuss {
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--linie);
+  padding: 1rem 0 1.5rem;
+  font-size: .875rem;
+  color: var(--sekundaer);
+  gap: .5rem 1.5rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+summary { cursor: pointer; font-weight: 650; color: var(--gruen); padding-block: .7rem; }
+summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+details[open] { width: 100%; }
+details div { max-width: 76ch; }
+details p { margin: .25rem 0 .65rem; }
+@media (min-width: 63rem) and (max-height: 48rem) {
+  .kopf { min-height: 3.6rem; }
+  .einstieg { padding-block: 1.38rem; }
+  h1 { font-size: 2.97rem; margin-block: .25rem .7rem; }
+  .inhalt { padding-block: 1rem; }
+  .links { padding-top: 1.1rem; }
+  .fuss { margin-top: 1.5rem; }
+}
+@media (max-width: 62.999rem) {
+  .auswahl { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .rahmen { max-width: 52rem; }
+  article { flex-direction: row; }
+  .szene { width: 40%; aspect-ratio: auto; }
+  .inhalt { padding: 1.4rem; }
+  .links { padding-top: 1.15rem; }
+  h2 { font-size: 1.73rem; }
+}
+@media (max-width: 41rem) {
+  .rahmen { max-width: 29rem; }
+  .kopf { min-height: 3.65rem; }
+  .marke { gap: .4rem; font-size: 1.15rem; }
+  .marke svg { width: 2rem; }
+  nav a { font-size: .855rem; }
+  .einstieg { padding: 1.85rem 0 1.5rem; }
+  .rubrik { font-size: .7rem; }
+  h1 { font-size: clamp(2rem, 8.6vw, 2.5rem); margin-block: .48rem 1rem; }
+  .einstieg p:last-child { font-size: 1rem; }
+  article { flex-direction: column; }
+  .szene { width: 100%; aspect-ratio: 1672 / 941; }
+  .inhalt { padding: 1.15rem; }
+  .fuss { margin-top: 1.6rem; }
+}
+@media (max-width: 26rem) {
+  .wort { display: none; }
+  .inhalt { padding: 1rem; }
+  .fach { font-size: .8rem; }
+  .links { gap: .5rem; }
+  .links a { font-size: .9rem; gap: .28rem; }
+  h2 { font-size: 1.55rem; }
+}
+@media (forced-colors: active) {
+  article, .links a { border: 1px solid ButtonText; }
+}
+@media print {
+  .rahmen { width: 100%; }
+  header, .szene, details, .links svg { display: none; }
+  .auswahl { display: block; }
+  article { break-inside: avoid; box-shadow: none; border-top: 1px solid; border-radius: 0; }
+  .inhalt { padding: 1rem 0; }
+  .links { display: block; padding-top: .5rem; }
+  .links a { display: inline; padding: 0; min-height: 0; border: 0; margin-right: 1rem; text-decoration: underline; }
+  .links .neu, .links .original { background: transparent; color: inherit; }
+  .einstieg p:last-child { display: none; }
+  .einstieg::after { content: "https://h4r7w16.github.io/ium-lernwerk/vergleich/"; }
+}

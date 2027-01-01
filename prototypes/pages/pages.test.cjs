@@ -21,3 +21,38 @@ test('Klasse6-Speicher, Manifest und Offlinepaket bleiben im eigenen Unterpfad',
  assert.notEqual(worker,all.get('klasse5/mantel-sw.js'));
  assert.doesNotMatch(worker,/beispiele\/recherche/);
 });
+
+const {addComparison} = require('../vergleich/build.cjs');
+test('Drei V3-Lernwege verweisen paarweise auf ihre Originale und lassen den Bestand unverändert', () => {
+  // Navigationsschicht und Mondfrage kommen im Build nach preparePages().
+  const before = new Map(all);
+  before.set('klasse7/index.html', 'Jahrgang 7');
+  before.set('beispiele/mondfrage/index.html', 'Vorhandene Mondfrage 3');
+  const pages = addComparison(before);
+  assert.equal(pages.size, before.size + 11);
+  for (const [file, value] of before) assert.equal(pages.get(file), value, file);
+  const html = pages.get('vergleich/index.html');
+  const cards = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  const pairs = cards.map(([, card]) => [...card.matchAll(/<a class="(neu|original)" href="([^"]+)" target="_blank" rel="noopener"/g)]
+    .map(([, kind, href]) => [kind, href]));
+  assert.deepEqual(pairs, [
+    [['neu', '../beispiele/datei/'], ['original', '../klasse5/speicher-zugang/']],
+    [['neu', '../beispiele/mondfrage/'], ['original', '../klasse5/recherche/']],
+    [['neu', '../beispiele/werbung/'], ['original', '../klasse6/werbung/']],
+  ]);
+  assert.match(pages.get('beispiele/datei/index.html'), /<title>Wo ist meine Datei\?/);
+  assert.match(pages.get('beispiele/werbung/index.html'), /<title>Woher wissen die das\?/);
+});
+
+test('Vergleich überschreibt keine vorhandene Adresse und benötigt alle Vergleichsziele', () => {
+  for (const file of ['beispiele/datei/index.html', 'beispiele/werbung/index.html', 'vergleich/index.html', 'vergleich/medien/mia.jpg']) {
+    const before = new Map([[file, 'Bestand']]);
+    assert.throws(() => addComparison(before), /Bestehender Pages-Pfad/);
+    assert.deepEqual([...before], [[file, 'Bestand']]);
+  }
+  const missing = new Map(all);
+  missing.set('klasse7/index.html', 'Jahrgang 7');
+  missing.set('beispiele/mondfrage/index.html', 'Vorhandene Mondfrage 3');
+  missing.delete('klasse5/recherche/index.html');
+  assert.throws(() => addComparison(missing), /Fehlendes Ziel.*klasse5\/recherche/);
+});
